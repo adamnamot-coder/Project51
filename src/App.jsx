@@ -32,6 +32,20 @@ function App() {
     });
   }, []);
 
+  const handleUncomplete = useCallback((id) => {
+    setTasks((prev) => {
+      const updated = prev.map((t) =>
+        t.id === id ? { ...t, completed: false, completedAt: null } : t
+      );
+      saveTasks(updated);
+      return updated;
+    });
+    setSelectedTask((prev) => {
+      if (prev?.id === id) return { ...prev, completed: false, completedAt: null };
+      return prev;
+    });
+  }, []);
+
   const completedCount = tasks.filter((t) => t.completed).length;
 
   return (
@@ -82,6 +96,7 @@ function App() {
           task={selectedTask}
           onClose={() => setSelectedTask(null)}
           onComplete={handleComplete}
+          onUncomplete={handleUncomplete}
         />
       )}
     </div>

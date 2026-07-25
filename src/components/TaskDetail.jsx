@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Check, Calendar } from 'lucide-react';
+import { X, Check, Calendar, Undo2 } from 'lucide-react';
 
-export default function TaskDetail({ task, onClose, onComplete }) {
+export default function TaskDetail({ task, onClose, onComplete, onUncomplete }) {
   if (!task) return null;
 
   return (
@@ -52,11 +52,20 @@ export default function TaskDetail({ task, onClose, onComplete }) {
 
           {/* Status / Action */}
           {task.completed ? (
-            <div className="flex items-center gap-3 px-4 py-3 bg-green-900/20 rounded-xl border border-green-800/30">
-              <Check className="w-5 h-5 text-green-400" />
-              <span className="text-sm text-green-400">
-                Splněno {task.completedAt ? new Date(task.completedAt).toLocaleDateString('cs-CZ') : ''}
-              </span>
+            <div className="flex flex-col gap-3">
+              <div className="flex items-center gap-3 px-4 py-3 bg-green-900/20 rounded-xl border border-green-800/30">
+                <Check className="w-5 h-5 text-green-400" />
+                <span className="text-sm text-green-400">
+                  Splněno {task.completedAt ? new Date(task.completedAt).toLocaleDateString('cs-CZ') : ''}
+                </span>
+              </div>
+              <button
+                onClick={() => onUncomplete(task.id)}
+                className="w-full py-3 rounded-xl bg-surface-light hover:bg-surface-lighter text-zinc-400 text-sm font-medium transition-colors active:scale-[0.98] flex items-center justify-center gap-2"
+              >
+                <Undo2 className="w-4 h-4" />
+                Vrátit zpět
+              </button>
             </div>
           ) : (
             <button
