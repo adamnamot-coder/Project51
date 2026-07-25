@@ -36,6 +36,19 @@ const TASK_TITLES = [
   'Napiš dopis 60tiletému Zděnkovi a zakopej ho někde',
   'Vyzkoušej nový sport, co si ještě nikdy nezkusil',
   'Celý den neřekni ani jednou NE – musíš to nějak vymyslet',
+  'Účastni se turnaje v nějaké aktivitě',
+  'Zkus napsat básničku, ale reálně se snaž, aby to bylo dobré',
+  'Nakresli obraz nebo hezký obrázek',
+  'Uvař jídlo, co si nikdy nedělal, pro rodinu',
+  'Kup někde na bazaru starou věc a zkus ji restaurovat a dát ji novou tvář',
+  'Zahraj si šachy, ale snaž se reálně',
+  'Zkus nějaký kurz na něco zajímavého',
+  'Běž na rybaření',
+  'Jen chill',
+  'Zkus nový sport, co si nikdy nedělal',
+  'Běž na kvíz',
+  'Udělej si mega dlouhou procházku někde v přírodě',
+  'Seznam se s nějakým člověkem mimo tvoji sociální bublinu',
 ];
 
 export function generateTasks() {
@@ -62,7 +75,7 @@ export function generateTasks() {
 
 const STORAGE_KEY = 'project51_tasks';
 const VERSION_KEY = 'project51_version';
-const CURRENT_VERSION = 2;
+const CURRENT_VERSION = 3;
 
 export function loadTasks() {
   try {
