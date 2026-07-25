@@ -8,6 +8,36 @@ function toISODate(date) {
   return date.toISOString().split('T')[0];
 }
 
+const TASK_TITLES = [
+  'Poslechni si jedno celé album Kanyeho Westa, co vybere Áďa',
+  'Nauč se písničku nebo melodii na kytaru',
+  'Udělej dobrý skutek pro někoho cizího, kdo to potřebuje',
+  'Zajdi na motokáry',
+  'Uvař jídlo, co si ještě nikdy nevařil',
+  'Zkus pilotovat/řídit stroj, co si ještě nikdy nezkusil',
+  'Ozvi se kamarádovi, se kterým si už mega dlouho nemluvil',
+  'Kup mamince kytky jen tak',
+  'Ochutnej jídlo, které si nikdy v životě neměl',
+  'Jeď na motorce random na výlet a nekoukej vůbec na navigaci a uvidíš, kam se dostaneš',
+  'Napiš 10 nejdůležitějších věcí, které si myslíš, že jsou v životě hlavní, a dej je dětem',
+  'Navibecoduj cool aplikaci',
+  'Zajdi na bouldery nebo horolezeckou stěnu',
+  'Poznej nové místo v Brně',
+  'Zajdi na golf na reálné hřiště',
+  'Zasaď stromek někde',
+  'Udělej jednu věc, které se bojíš, a překonej strach',
+  'Medituj aspoň 20 minut každý den',
+  'Běž s Miri a se mnou na malý výlet, co vymyslíme my',
+  'Nauč se 10 základních frází v jazyce, co vůbec neznáš',
+  'Udělejte s Áďou soutěž ve fotografování o co nejlepší fotku',
+  'Přečti celou knihu, co není naučná',
+  'Pozvi maminku na nějaké překvápko, co ji bude bavit',
+  'Nauč se jeden typ žonglování nebo házení sekerou aspoň trochu',
+  'Napiš dopis 60tiletému Zděnkovi a zakopej ho někde',
+  'Vyzkoušej nový sport, co si ještě nikdy nezkusil',
+  'Celý den neřekni ani jednou NE – musíš to nějak vymyslet',
+];
+
 export function generateTasks() {
   const tasks = [];
   for (let i = 0; i < 51; i++) {
@@ -22,7 +52,7 @@ export function generateTasks() {
       startDate: toISODate(start),
       endDate: toISODate(end),
       dateLabel: `${formatDate(start)} – ${formatDate(end)}`,
-      title: `Týden ${i + 1}: Název úkolu`,
+      title: TASK_TITLES[i] || '',
       completed: false,
       completedAt: null,
     });
@@ -31,14 +61,20 @@ export function generateTasks() {
 }
 
 const STORAGE_KEY = 'project51_tasks';
+const VERSION_KEY = 'project51_version';
+const CURRENT_VERSION = 2;
 
 export function loadTasks() {
   try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored) return JSON.parse(stored);
+    const version = Number(localStorage.getItem(VERSION_KEY) || 0);
+    if (version >= CURRENT_VERSION) {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (stored) return JSON.parse(stored);
+    }
   } catch {}
   const tasks = generateTasks();
   saveTasks(tasks);
+  localStorage.setItem(VERSION_KEY, String(CURRENT_VERSION));
   return tasks;
 }
 
