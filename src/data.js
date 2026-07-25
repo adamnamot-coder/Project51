@@ -49,6 +49,17 @@ const TASK_TITLES = [
   'Běž na kvíz',
   'Udělej si mega dlouhou procházku někde v přírodě',
   'Seznam se s nějakým člověkem mimo tvoji sociální bublinu',
+  'Nauč se magický trik',
+  'Zajdi na střelnici',
+  'Zkus nějaký jednoduchý science experiment udělat',
+  'Sněz oběd nebo večeři úplně poslepu',
+  'Vem maminku do práce na prohlídku výroby',
+  'Celý den nepoužívej žádnou elektroniku',
+  'Zahrajte si deskovou hru doma',
+  'Udělejte doma soutěž poznávání věcí podle hmatu a chutě se zavázanýma očima',
+  'Udělej v práci nějakou zábavnou akci pro kolegy',
+  'Zkus vyřezat něco ze dřeva',
+  'Poznej historii nějakého vybraného řemesla do detailu',
 ];
 
 export function generateTasks() {
@@ -75,7 +86,7 @@ export function generateTasks() {
 
 const STORAGE_KEY = 'project51_tasks';
 const VERSION_KEY = 'project51_version';
-const CURRENT_VERSION = 3;
+const CURRENT_VERSION = 4;
 
 export function loadTasks() {
   try {
