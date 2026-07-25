@@ -23,7 +23,6 @@ export function generateTasks() {
       endDate: toISODate(end),
       dateLabel: `${formatDate(start)} – ${formatDate(end)}`,
       title: `Týden ${i + 1}: Název úkolu`,
-      description: `Zde bude detailní popis úkolu pro týden ${i + 1}...`,
       completed: false,
       completedAt: null,
     });

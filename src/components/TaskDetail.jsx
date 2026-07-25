@@ -28,7 +28,7 @@ export default function TaskDetail({ task, onClose, onComplete, onUncomplete }) 
 
           {/* Header */}
           <div className="flex items-start justify-between mb-4">
-            <div>
+            <div className="flex-1 mr-3">
               <p className="text-xs text-zinc-500 flex items-center gap-1 mb-1">
                 <Calendar className="w-3 h-3" />
                 {task.dateLabel}
@@ -37,17 +37,10 @@ export default function TaskDetail({ task, onClose, onComplete, onUncomplete }) 
             </div>
             <button
               onClick={onClose}
-              className="p-2 rounded-full bg-surface-light hover:bg-surface-lighter transition-colors"
+              className="p-2 rounded-full bg-surface-light hover:bg-surface-lighter transition-colors shrink-0"
             >
               <X className="w-5 h-5 text-zinc-400" />
             </button>
-          </div>
-
-          {/* Description */}
-          <div className="bg-surface-light rounded-xl p-4 mb-6">
-            <p className="text-sm text-zinc-400 leading-relaxed">
-              {task.description}
-            </p>
           </div>
 
           {/* Status / Action */}

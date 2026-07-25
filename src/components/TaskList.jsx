@@ -43,7 +43,7 @@ function TaskCard({ task, onComplete, onOpen }) {
       >
         <p className="text-xs text-zinc-500 mb-1">{task.dateLabel}</p>
         <div className="flex items-center justify-between">
-          <h3 className={`text-sm font-medium text-zinc-100 ${task.completed ? 'line-through text-zinc-500' : ''}`}>
+          <h3 className={`text-sm font-medium text-zinc-100 truncate mr-2 ${task.completed ? 'line-through text-zinc-500' : ''}`}>
             {task.title}
           </h3>
           <div className="flex items-center gap-2">
